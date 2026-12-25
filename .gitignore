@@ -1,0 +1,42 @@
+# Fichiers locaux, préférences et outils
+.DS_Store
+._*
+.idea/
+.vscode/
+.claude/
+.codex/
+.env
+.env.*
+node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# Albums, extraits, tests de calibration et dossiers de diffusion privés
+/cbz/
+/calibration/
+/ml-test/
+/Marelle publiable google play store/
+*.cbz
+*.cbr
+*.pdf
+*.rar
+*.zip
+
+# Construction Android et signatures
+/android/build/
+/android/.local-signing/
+.gradle/
+local.properties
+signature/
+*.keystore*
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.pass
+*.apk
+*.apks
+*.aab
+*.idsig

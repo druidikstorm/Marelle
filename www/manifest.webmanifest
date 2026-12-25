@@ -1,0 +1,10 @@
+{
+  "name": "Marelle",
+  "short_name": "Marelle",
+  "description": "The comic reader that hops from panel to panel.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#121219",
+  "theme_color": "#ff5a4f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

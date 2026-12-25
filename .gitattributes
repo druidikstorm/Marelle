@@ -1,0 +1,16 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.onnx binary
+*.aar binary
+*.wasm binary
+*.bcmap binary
+*.ttf binary
+*.pfb binary
+*.icc binary
+www/vendor/** linguist-vendored
+android/libs/** linguist-vendored
+www/models/** linguist-vendored
+# Conserver les octets utilisés par docs/SHA256SUMS sur toutes les plateformes.
+www/vendor/** -text
+www/models/** -text

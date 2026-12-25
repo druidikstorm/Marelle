@@ -1,0 +1,40 @@
+Marelle
+Copyright 2026 The Marelle contributors
+Apache License, Version 2.0
+
+This license covers the original Marelle code. The bundled components below
+retain their own copyright and license terms. The Apache 2.0 text is also
+available in models/panels-rfdetr-LICENSE.txt.
+
+Manga Panel Detector — forkger, RF-DETR Medium by Roboflow
+https://huggingface.co/forkger/manga-panel-rfdetr
+Apache-2.0 · models/NOTICE and models/panels-rfdetr-LICENSE.txt
+Trained on Manga109-s. Converted by Marelle from Core ML to ONNX with
+unchanged weights. The local model accepts RGB values from 0 to 255.
+
+ONNX Runtime 1.31.1 — Microsoft Corporation
+https://github.com/microsoft/onnxruntime/tree/v1.31.1
+Android AAR and WebAssembly runtime, MIT.
+vendor/ort-licenses/LICENSE.txt and vendor/ort-licenses/ThirdPartyNotices.txt
+Microsoft's full notices cover multiple builds. Only the terms for components
+included in a given build apply.
+
+PDF.js 6.5.438 — Mozilla Foundation
+https://github.com/mozilla/pdf.js
+Apache-2.0 · vendor/pdfjs/LICENSE
+The legacy browser modules are distributed with a selection of their resources.
+CMaps, ICC profile, Foxit fonts and WASM codecs have separate notices in
+vendor/pdfjs/{cmaps,iccs,standard_fonts,wasm}/LICENSE*.
+The four Liberation Sans files from pdfjs-dist have been replaced with
+unmodified Liberation Sans 2.1.5 from the Liberation Fonts project.
+https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5
+SIL OFL 1.1 · vendor/pdfjs/standard_fonts/LICENSE_LIBERATION
+
+node-unrar-js 2.0.2 — Jianrong Yu
+https://github.com/YuJianrong/node-unrar.js
+MIT · vendor/unrar/LICENSE.md
+Marelle added .js extensions to two imports in ExtractorData.js.
+The bundled unRAR engine by Alexander Roshal is distributed under its
+own terms. See vendor/unrar/UNRAR-LICENSE.txt. The engine is used for
+extraction only. It must not be used to recreate the RAR compression
+algorithm or develop a compatible archiver.

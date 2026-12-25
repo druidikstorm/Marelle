@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marelle · Test du modèle local</title>
+<style>
+  body { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; color: #242233; font: 16px/1.5 system-ui; }
+  a { color: #5345bf; }
+  button { font: inherit; background: #5345bf; color: white; border: 0; border-radius: .6rem; padding: .6rem 1rem; }
+  button:disabled { opacity: .6; }
+  output { display: block; white-space: pre-line; margin: 1rem 0; }
+</style>
+<a href="/">Marelle</a>
+<h1>Test du modèle local</h1>
+<p>Ce test charge RF-DETR dans le navigateur et analyse trois planches synthétiques. Il vérifie que le modèle répond et que les deux ordres de lecture contiennent les mêmes cases. Les nombres de cases sont indicatifs.</p>
+<button id="run">Lancer le test</button>
+<output id="result"></output>
+<script type="module" src="./ml-bench.js"></script>
+</html>

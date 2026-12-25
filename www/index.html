@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FF5A4F">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Marelle</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="library">
+
+<div class="backdrop" aria-hidden="true"><canvas id="backdrop-cover" width="96" height="144" hidden></canvas></div>
+
+<main id="library" class="library">
+  <header class="topbar">
+    <a class="brand" href="#" data-i18n-aria-label="library.brand">
+      <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+        <rect x="16" y="2" width="16" height="13" rx="3" fill="var(--coral)"/>
+        <rect x="6" y="17" width="16" height="13" rx="3" fill="var(--sun)"/>
+        <rect x="26" y="17" width="16" height="13" rx="3" fill="var(--teal)"/>
+        <rect x="16" y="32" width="16" height="13" rx="3" fill="var(--violet)"/>
+      </svg>
+      <span>Marelle</span>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" data-i18n-placeholder="library.searchShort" data-i18n-aria-label="library.search">
+    </label>
+    <select id="sort" class="select" data-i18n-aria-label="library.sort">
+      <option value="recent" data-i18n="library.sortRecent"></option>
+      <option value="added" data-i18n="library.sortAdded"></option>
+      <option value="title" data-i18n="library.sortTitle"></option>
+    </select>
+    <button id="import" class="btn btn-primary" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span data-i18n="library.add"></span>
+    </button>
+    <button class="icon-btn" data-open-settings type="button" data-i18n-aria-label="settings.open" data-i18n-title="settings.open">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </header>
+
+  <nav id="collections" class="collections" data-i18n-aria-label="collection.title" hidden></nav>
+
+  <section id="continue" class="shelf" hidden>
+    <h2 data-i18n="library.continue"></h2>
+    <div id="continue-row" class="shelf-row"></div>
+  </section>
+
+  <section id="all" class="shelf" hidden>
+    <div class="shelf-head">
+      <h2 id="all-title"></h2>
+      <div id="collection-actions" class="shelf-actions" hidden>
+        <button id="collection-rename" class="icon-btn" type="button" data-i18n-aria-label="collection.rename" data-i18n-title="collection.rename">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="collection-delete" class="icon-btn" type="button" data-i18n-aria-label="collection.delete" data-i18n-title="collection.delete">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="collection-empty" class="shelf-empty" data-i18n="collection.empty" hidden></p>
+  </section>
+
+  <section id="empty" class="empty" hidden>
+    <svg viewBox="0 0 120 150" width="110" aria-hidden="true">
+      <rect x="40" y="4" width="40" height="32" rx="7" fill="var(--coral)"/>
+      <rect x="14" y="42" width="40" height="32" rx="7" fill="var(--sun)"/>
+      <rect x="66" y="42" width="40" height="32" rx="7" fill="var(--teal)"/>
+      <rect x="40" y="80" width="40" height="32" rx="7" fill="var(--violet)"/>
+      <rect x="40" y="118" width="40" height="28" rx="7" fill="var(--line-strong)"/>
+    </svg>
+    <h1 data-i18n="library.emptyTitle"></h1>
+    <p data-i18n="library.emptyText"></p>
+    <div class="empty-actions">
+      <button id="empty-import" class="btn btn-primary" type="button" data-i18n="library.emptyAdd"></button>
+      <button id="demo" class="btn" type="button" data-i18n="library.demo"></button>
+    </div>
+  </section>
+</main>
+
+<div id="drop" class="drop" hidden><div data-i18n="library.drop"></div></div>
+<input id="file" type="file" accept=".cbz,.cbr,.pdf,.zip,.rar,application/pdf" multiple hidden>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+<section id="reader" class="reader" hidden>
+  <div id="viewport" class="viewport" tabindex="-1">
+    <div id="stage" class="stage"></div>
+    <div id="busy" class="busy" hidden><span></span></div>
+  </div>
+
+  <div id="reader-top" class="reader-bar reader-top">
+    <button id="reader-back" class="icon-btn" type="button" data-i18n-aria-label="reader.back" data-i18n-title="reader.backHint">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div id="reader-title" class="reader-title"></div>
+    <div class="segmented" role="group" data-i18n-aria-label="reader.mode">
+      <button id="mode-panels" type="button" data-i18n="mode.panels" data-i18n-title="reader.modePanels"></button>
+      <button id="mode-page" type="button" data-i18n="mode.page" data-i18n-title="reader.modePage"></button>
+    </div>
+    <button id="dir-toggle" class="chip" type="button" data-i18n-title="reader.direction"></button>
+    <button id="inspect-toggle" class="icon-btn diagnostics" type="button" data-i18n-aria-label="reader.inspector" data-i18n-title="reader.inspector">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-btn" data-open-settings type="button" data-i18n-aria-label="settings.open" data-i18n-title="settings.open">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div>
+
+  <div id="reader-bottom" class="reader-bar reader-bottom">
+    <span id="reader-pos" class="reader-pos"></span>
+    <input id="reader-slider" type="range" min="1" max="1" value="1" data-i18n-aria-label="reader.goToPage">
+    <span id="reader-step" class="reader-step"></span>
+  </div>
+  <pre id="hud" class="hud" hidden></pre>
+</section>
+
+<div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+  <div class="welcome-card">
+    <svg viewBox="0 0 48 48" width="72" height="72" aria-hidden="true">
+      <rect x="16" y="2" width="16" height="13" rx="3" fill="var(--coral)"/>
+      <rect x="6" y="17" width="16" height="13" rx="3" fill="var(--sun)"/>
+      <rect x="26" y="17" width="16" height="13" rx="3" fill="var(--teal)"/>
+      <rect x="16" y="32" width="16" height="13" rx="3" fill="var(--violet)"/>
+    </svg>
+    <h1 id="welcome-title" data-i18n="welcome.title"></h1>
+    <p class="welcome-label" id="welcome-language" data-i18n="welcome.language"></p>
+    <div class="welcome-languages" role="group" aria-labelledby="welcome-language">
+      <button type="button" lang="en" data-language="en">English</button>
+      <button type="button" lang="fr" data-language="fr">Français</button>
+      <button type="button" lang="de" data-language="de">Deutsch</button>
+    </div>
+    <div class="welcome-support">
+      <p data-i18n="welcome.support"></p>
+      <label class="welcome-accept"><input id="welcome-accept" type="checkbox"><span data-i18n="welcome.understood"></span></label>
+    </div>
+    <button id="welcome-start" class="btn btn-primary welcome-start" type="button" disabled data-i18n="welcome.start"></button>
+  </div>
+</div>
+
+<dialog id="settings" class="sheet">
+  <form method="dialog" class="sheet-head">
+    <h2 data-i18n="settings.title"></h2>
+    <button class="icon-btn" data-i18n-aria-label="common.close" value="close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </form>
+  <div class="sheet-body">
+    <h3 data-i18n="settings.appearance"></h3>
+    <div class="field"><span data-i18n="settings.language"></span>
+      <div class="segmented" data-setting="language">
+        <button type="button" lang="en" value="en">English</button><button type="button" lang="fr" value="fr">Français</button><button type="button" lang="de" value="de">Deutsch</button>
+      </div>
+    </div>
+    <div class="field"><span data-i18n="settings.theme"></span>
+      <div class="segmented" data-setting="theme">
+        <button type="button" value="auto" data-i18n="settings.themeAuto"></button><button type="button" value="light" data-i18n="settings.themeLight"></button><button type="button" value="dark" data-i18n="settings.themeDark"></button>
+      </div>
+    </div>
+    <label class="field"><span><span data-i18n="settings.background"></span><small data-i18n="settings.backgroundHint"></small></span>
+      <input type="checkbox" class="switch" data-setting="coverBackground">
+    </label>
+
+    <h3 data-i18n="settings.reading"></h3>
+    <div class="field"><span data-i18n="settings.defaultMode"></span>
+      <div class="segmented" data-setting="readerMode">
+        <button type="button" value="panels" data-i18n="mode.panels"></button><button type="button" value="page" data-i18n="mode.page"></button>
+      </div>
+    </div>
+    <div class="field"><span><span data-i18n="settings.direction"></span><small data-i18n="settings.directionHint"></small></span>
+      <div class="segmented" data-setting="direction">
+        <button type="button" value="ltr" data-i18n="direction.ltr"></button><button type="button" value="rtl" data-i18n="direction.rtl"></button>
+      </div>
+    </div>
+    <div class="field"><span><span data-i18n="settings.textSize"></span><small data-i18n="settings.textSizeHint"></small></span>
+      <div class="segmented" data-setting="textSize">
+        <button type="button" value="small">S</button><button type="button" value="normal">M</button><button type="button" value="large">L</button>
+      </div>
+    </div>
+    <label class="field"><span><span data-i18n="settings.overview"></span><small data-i18n="settings.overviewHint"></small></span>
+      <input type="checkbox" class="switch" data-setting="overview">
+    </label>
+
+    <h3 data-i18n="settings.about"></h3>
+    <p class="sheet-note" data-i18n="settings.credits"></p>
+    <div class="sheet-about">
+      <button id="open-privacy" class="btn" type="button" data-i18n="settings.privacy"></button>
+      <button id="open-licenses" class="btn" type="button" data-i18n="settings.licenses"></button>
+    </div>
+    <button id="settings-support" class="support-link" type="button">
+      <img src="icon.svg" alt="" width="40" height="40">
+      <span data-i18n="support.coffee"></span>
+    </button>
+  </div>
+</dialog>
+
+<dialog id="book-menu" class="menu">
+  <div id="book-menu-actions" class="menu-page">
+    <p id="book-menu-title" class="menu-title"></p>
+    <button id="menu-read" class="menu-item" type="button"></button>
+    <button id="menu-restart" class="menu-item" type="button" data-i18n="menu.restart"></button>
+    <button id="menu-collection" class="menu-item" type="button" data-i18n="menu.addToCollection"></button>
+    <button id="menu-delete" class="menu-item menu-danger" type="button" data-i18n="menu.delete"></button>
+  </div>
+  <div id="book-menu-collections" class="menu-page" hidden>
+    <p class="menu-title" data-i18n="menu.addToCollection"></p>
+    <p id="menu-no-collection" class="menu-note" data-i18n="collection.none" hidden></p>
+    <div id="menu-collection-list" class="menu-list"></div>
+    <button id="menu-new-collection" class="menu-item menu-accent" type="button" data-i18n="collection.new"></button>
+    <button id="menu-collections-done" class="btn btn-primary menu-done" type="button" data-i18n="common.done"></button>
+  </div>
+</dialog>
+
+<dialog id="text-dialog" class="sheet">
+  <form method="dialog" class="sheet-head">
+    <h2 id="text-title"></h2>
+    <button class="icon-btn" data-i18n-aria-label="common.close" value="close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </form>
+  <div id="text-body" class="sheet-body text-body"></div>
+</dialog>
+
+<dialog id="support" class="confirm support">
+  <form method="dialog">
+    <img class="support-logo" src="icon.svg" alt="" width="96" height="96">
+    <h2 data-i18n="support.coffee"></h2>
+    <p data-i18n="support.text"></p>
+    <div class="support-actions">
+      <button class="btn btn-primary" value="support" data-i18n="support.yes"></button>
+      <button class="btn" value="later" data-i18n="support.later"></button>
+      <button class="btn support-never" value="never" data-i18n="support.never"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm" class="confirm">
+  <form method="dialog">
+    <p id="confirm-text"></p>
+    <div class="confirm-actions">
+      <button class="btn" value="no" data-i18n="common.cancel"></button>
+      <button id="confirm-yes" class="btn btn-danger" value="yes" data-i18n="common.delete"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="name-dialog" class="confirm">
+  <form method="dialog">
+    <label class="name-field"><span id="name-label" data-i18n="collection.name"></span>
+      <input id="name-input" type="text" maxlength="60" required autocomplete="off">
+    </label>
+    <div class="confirm-actions">
+      <button class="btn" value="no" formnovalidate data-i18n="common.cancel"></button>
+      <button id="name-ok" class="btn btn-primary" value="yes"></button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

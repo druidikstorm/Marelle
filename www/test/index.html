@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banc d'essai</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; background: #15151c; color: #eee; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  #summary { font-size: 16px; margin: 8px 0 16px; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  figure { margin: 0; background: #22222c; border-radius: 8px; padding: 8px; }
+  figure.fail { outline: 2px solid #ff5a4f; }
+  figure.pass { outline: 1px solid #2c8; }
+  canvas { width: 100%; display: block; }
+  figcaption { font-size: 12px; margin-top: 6px; word-break: break-word; }
+  label { margin-right: 12px; }
+</style>
+</head>
+<body>
+<h1>Banc d'essai du détecteur de cases</h1>
+<p>Planches synthétiques à vérité connue. Vert : détection et ordre conformes. <a href="../index.html" style="color:#7cf">Retour à l’application</a> · <a href="ml-bench.html" style="color:#7cf">Tester le modèle local</a></p>
+<div id="summary">Analyse…</div>
+<div id="grid"></div>
+<script type="module" src="./bench.js"></script>
+</body>
+</html>

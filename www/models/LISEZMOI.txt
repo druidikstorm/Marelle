@@ -1,0 +1,5 @@
+panels-rfdetr-medium-576.onnx
+Détecteur de cases RF-DETR Medium de forkger (huggingface.co/forkger/manga-panel-rfdetr), Apache-2.0,
+affiné à partir de RF-DETR de Roboflow (Apache-2.0).
+Modification : converti du format Core ML vers ONNX pour Marelle (ml-test/coreml_to_onnx.py), poids inchangés.
+Entraîné sur le jeu de données Manga109-s.
