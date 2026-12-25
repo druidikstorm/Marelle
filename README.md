@@ -2,6 +2,10 @@
 
 **Un lecteur de BD Android qui passe de case en case.** Ouvrez un fichier CBZ, CBR ou PDF. Marelle repère les cases sur l’appareil, choisit leur ordre de lecture et ajuste le zoom à l’écran. Un appui sur **Page** permet de revoir toute la planche.
 
+**[Télécharger Marelle pour Android (.apk)](https://github.com/druidikstorm/Marelle/releases/latest/download/Marelle.apk)** · [Instructions d’installation et vérification](https://github.com/druidikstorm/Marelle/releases/latest)
+
+Android 8.0 ou plus récent · ARM64 et ARMv7. Si vous avez une version de test, consultez les instructions avant de la désinstaller pour éviter de perdre votre bibliothèque.
+
 <p align="center">
   <img src="docs/bibliotheque.png" width="30%" alt="Étagère et reprise de lecture de l’album de démonstration">
   <img src="docs/page.png" width="30%" alt="Planche entière de la démo, composée de sept cases">
