@@ -73,6 +73,13 @@ Le moteur calcule ensuite l’ordre de lecture et recherche les parties de la pl
 
 Les CBR sont chargés en mémoire. Les archives RAR multi-volumes et les documents protégés par mot de passe ne sont pas pris en charge.
 
+## Contributeurs
+
+[**druidikstorm**](https://github.com/druidikstorm) a créé Marelle et assure la maintenance du projet avec l’aide de deux assistants IA.
+
+- **Claude (Anthropic)** a participé au développement de la première version de l’application.
+- **Codex (OpenAI)** a corrigé le bug de fermeture pendant le chargement d’une BD, ajouté les tests de régression et préparé la publication du code et de l’APK sur GitHub.
+
 ## Licence
 
 Le code original de Marelle est distribué sous [Apache License 2.0](LICENSE). Voir [NOTICE](NOTICE) et les [crédits des composants tiers](www/THIRD-PARTY.txt). Les dépendances, le modèle et les polices conservent leurs licences respectives. Le moteur [unRAR](www/vendor/unrar/UNRAR-LICENSE.txt) autorise l’extraction et la redistribution sous ses propres conditions, qui restreignent notamment la création d’un compresseur compatible RAR.
