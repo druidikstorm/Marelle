@@ -3,7 +3,6 @@ import { applyToDocument, onSettingsChange, setSetting, settings } from './setti
 import { language, t, translateDom } from './i18n.js';
 import { initLibrary, refreshLibrary, render, toast } from './library.js';
 import { closeReader, initReader, isReaderOpen, openReader } from './reader.js';
-import { initSupport } from './support.js';
 
 function syncSettingsControls() {
   for (const control of document.querySelectorAll('#settings [data-setting]')) {
@@ -20,6 +19,15 @@ function syncSettingsControls() {
 }
 
 function initSettings() {
+  // Effacer le compteur de soutien de la v1.0 sans toucher aux autres réglages.
+  try {
+    localStorage.removeItem('marelle.support');
+  } catch {
+    // Le bouton reste disponible si le stockage local est bloqué.
+  }
+  document.getElementById('settings-support').addEventListener('click', () => {
+    window.open('https://ko-fi.com/french_druid', '_blank', 'noopener');
+  });
   const dialog = document.getElementById('settings');
   for (const button of document.querySelectorAll('[data-open-settings]')) {
     button.addEventListener('click', () => {
@@ -64,6 +72,7 @@ function initSettings() {
       ['ONNX Runtime · Third Party Notices', 'vendor/ort-licenses/ThirdPartyNotices.txt'],
       ['node-unrar-js · MIT', 'vendor/unrar/LICENSE.md'],
       ['unRAR', 'vendor/unrar/UNRAR-LICENSE.txt'],
+      ['core-js 3.51.0 · MIT (PDF.js)', 'vendor/pdfjs/LICENSE_CORE_JS'],
       ['Liberation Sans · SIL OFL 1.1', 'vendor/pdfjs/standard_fonts/LICENSE_LIBERATION'],
       ['Foxit', 'vendor/pdfjs/standard_fonts/LICENSE_FOXIT'],
       ['Adobe CMaps', 'vendor/pdfjs/cmaps/LICENSE'],
@@ -157,4 +166,3 @@ initLibrary({
 });
 refreshLibrary().catch((error) => toast(t('reader.storageFailed', { message: error.message }), true));
 initWelcome();
-initSupport();

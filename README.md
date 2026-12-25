@@ -17,7 +17,7 @@ Les trois captures montrent l’album synthétique inclus dans Marelle, dans la 
 - **Lecture** · Sens BD ou manga par album, doubles pages, zoom libre et reprise à la dernière page lue.
 - **Bibliothèque** · Import multiple, recherche, collections et suivi de lecture. Un appui long ouvre le menu d’un album.
 - **Interface** · Français, anglais et allemand. Thème clair, sombre ou automatique.
-- **Confidentialité** · Pas de compte, de publicité ni de télémétrie. Le manifeste Android ne demande aucune permission, y compris Internet. Le lien de soutien facultatif ouvre Ko-fi dans le navigateur externe.
+- **Confidentialité** · Pas de compte, de publicité ni de télémétrie. Le manifeste Android ne demande aucune permission, y compris Internet. Le bouton de soutien facultatif se trouve dans les réglages et ouvre Ko-fi dans le navigateur externe. Aucun rappel automatique ne s’affiche.
 
 ## Essayer sur ordinateur
 
