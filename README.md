@@ -8,13 +8,19 @@
 
 Android 8.0 ou plus récent · ARM64 et ARMv7. Si vous avez une version de test, consultez les instructions avant de la désinstaller pour éviter de perdre votre bibliothèque.
 
+## De la planche à la case
+
 <p align="center">
-  <img src="docs/bibliotheque.png" width="30%" alt="Étagère et reprise de lecture de l’album de démonstration">
-  <img src="docs/page.png" width="30%" alt="Planche entière de la démo, composée de sept cases">
-  <img src="docs/case.png" width="30%" alt="Cadrage sur la première case de la même planche">
+  <img src="docs/couverture-android.jpg" width="32%" alt="Couverture de La pêche aux étoiles dans Marelle sur Android. Un chat noir en écharpe rouge admire une étoile au bout de sa ligne.">
+  <img src="docs/planche-android.jpg" width="32%" alt="Mode Page sur Android. Les quatre cases de la planche sont visibles ensemble.">
+  <img src="docs/lecture-android.gif" width="32%" alt="Mode Cases sur Android. Marelle suit le chat qui pêche une étoile puis la renvoie dans le ciel, en quatre cadrages successifs.">
 </p>
 
-Les trois captures montrent l’album synthétique inclus dans Marelle, dans la version web de développement.
+**[Télécharger la BD d’essai « La pêche aux étoiles » (CBZ, 2,1 Mio)](https://github.com/druidikstorm/Marelle/raw/refs/heads/main/docs/La_p%C3%AAche_aux_%C3%A9toiles.cbz)** · Dans Marelle, touchez **+** et choisissez le fichier. Ouvrez l’album, passez la couverture puis touchez **Cases**. Un appui à droite fait avancer l’histoire.
+
+Les captures et le GIF proviennent de Marelle 1.0.1 sur un émulateur Android. La couverture et la planche ont été créées avec une IA générative pour cette démonstration.
+
+## Fonctionnalités
 
 - **Lecture** · Sens BD ou manga par album, doubles pages, zoom libre et reprise à la dernière page lue.
 - **Bibliothèque** · Import multiple, recherche, collections et suivi de lecture. Un appui long ouvre le menu d’un album.
@@ -30,6 +36,17 @@ python3 serve.py
 ```
 
 Ouvrir [localhost:5173](http://localhost:5173) dans un navigateur Chromium récent et choisir **Essayer avec une BD de démo** sur l’étagère vide. Le serveur ne donne accès qu’au dossier `www/`. Pour le lancer sans ouverture automatique du navigateur, utiliser `MARELLE_NO_BROWSER=1 python3 serve.py`.
+
+<details>
+<summary>Voir la démo intégrée à la version web</summary>
+
+<p align="center">
+  <img src="docs/bibliotheque.png" width="30%" alt="Étagère et reprise de lecture de l’album de démonstration">
+  <img src="docs/page.png" width="30%" alt="Planche entière de la démo, composée de sept cases">
+  <img src="docs/case.png" width="30%" alt="Cadrage sur la première case de la même planche">
+</p>
+
+</details>
 
 | Action | Tactile ou souris | Clavier |
 | --- | --- | --- |
