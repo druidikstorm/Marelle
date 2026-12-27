@@ -2,7 +2,7 @@
 
 *Offline Comic Reader*
 
-**English** · [Français](README.fr.md) · [![Downloads](https://img.shields.io/github/downloads/druidikstorm/Marelle/total)](https://github.com/druidikstorm/Marelle/releases)
+**English** · [Français](README.fr.md) · [![Downloads](https://raw.githubusercontent.com/druidikstorm/Marelle/badges/downloads.svg)](https://github.com/druidikstorm/Marelle/releases)
 
 **An open-source Android comic and manga reader with intelligent, fully offline panel-by-panel navigation.**
 

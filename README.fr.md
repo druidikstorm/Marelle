@@ -2,7 +2,7 @@
 
 *Offline Comic Reader*
 
-[English](README.md) · **Français** · [![Downloads](https://img.shields.io/github/downloads/druidikstorm/Marelle/total)](https://github.com/druidikstorm/Marelle/releases)
+[English](README.md) · **Français** · [![Downloads](https://raw.githubusercontent.com/druidikstorm/Marelle/badges/downloads.svg)](https://github.com/druidikstorm/Marelle/releases)
 
 **Un lecteur de BD Android qui passe de case en case.** Ouvrez un fichier CBZ, CBR ou PDF. Une IA repère les cases directement sur l’appareil. Marelle en détermine l’ordre de lecture et ajuste le zoom à l’écran. Un appui sur **Page** permet de revoir toute la planche.
 
