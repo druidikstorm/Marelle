@@ -2,105 +2,111 @@
 
 *Offline Comic Reader*
 
-**Un lecteur de BD Android qui passe de case en case.** Ouvrez un fichier CBZ, CBR ou PDF. Marelle repère les cases sur l’appareil, choisit leur ordre de lecture et ajuste le zoom à l’écran. Un appui sur **Page** permet de revoir toute la planche.
+**English** · [Français](README.fr.md) · [![Downloads](https://img.shields.io/github/downloads/druidikstorm/Marelle/total)](https://github.com/druidikstorm/Marelle/releases)
 
-**[Télécharger Marelle pour Android (.apk)](https://github.com/druidikstorm/Marelle/releases/latest/download/Marelle.apk)** · [Instructions d’installation et vérification](https://github.com/druidikstorm/Marelle/releases/latest)
+**An open-source Android comic and manga reader with intelligent, fully offline panel-by-panel navigation.**
 
-Android 8.0 ou plus récent · ARM64 et ARMv7. Si vous avez une version de test, consultez les instructions avant de la désinstaller pour éviter de perdre votre bibliothèque.
+Open a CBZ, CBR or PDF file. Marelle uses on-device AI to find the panels, work out the reading order and zoom in to fit your screen. Tap **Page** at any time to see the whole page.
 
-## De la planche à la case
+**100% free. No ads, no subscriptions, no telemetry.**
+
+**[Download Marelle for Android (.apk)](https://github.com/druidikstorm/Marelle/releases/latest/download/Marelle.apk)** · [Installation and verification](https://github.com/druidikstorm/Marelle/releases/latest)
+
+Android 8.0 or later · ARM64 and ARMv7. If you have a test build installed, read the installation instructions before uninstalling it to avoid losing your library.
+
+## From page to panel
 
 <p align="center">
-  <img src="docs/couverture-android.jpg" width="32%" alt="Couverture de La pêche aux étoiles dans Marelle sur Android. Un chat noir en écharpe rouge admire une étoile au bout de sa ligne.">
-  <img src="docs/planche-android.jpg" width="32%" alt="Mode Page sur Android. Les quatre cases de la planche sont visibles ensemble.">
-  <img src="docs/lecture-android.gif" width="32%" alt="Mode Cases sur Android. Marelle suit le chat qui pêche une étoile puis la renvoie dans le ciel, en quatre cadrages successifs.">
+  <img src="docs/couverture-android.jpg" width="32%" alt="Cover of La pêche aux étoiles in Marelle on Android. A black cat in a red scarf looks up at a star on the end of its fishing line.">
+  <img src="docs/planche-android.jpg" width="32%" alt="Page mode on Android shows all four panels at once.">
+  <img src="docs/lecture-android.gif" width="32%" alt="Panels mode on Android follows the cat through four panels as it catches a star and sends it back into the sky.">
 </p>
 
-**[Télécharger la BD d’essai « La pêche aux étoiles » (CBZ, 2,1 Mio)](https://github.com/druidikstorm/Marelle/raw/refs/heads/main/docs/La_p%C3%AAche_aux_%C3%A9toiles.cbz)** · Dans Marelle, touchez **+** et choisissez le fichier. Ouvrez l’album, passez la couverture puis touchez **Cases**. Un appui à droite fait avancer l’histoire.
+**[Download the sample comic “La pêche aux étoiles” (CBZ, 2.1 MiB)](https://github.com/druidikstorm/Marelle/raw/refs/heads/main/docs/La_p%C3%AAche_aux_%C3%A9toiles.cbz)** · In Marelle, tap **+** and select the file. Open the comic, turn past the cover and tap **Panels**. Tap the right side of the screen to advance.
 
-Les captures et le GIF proviennent de Marelle 1.0.1 sur un émulateur Android. La couverture et la planche ont été créées avec une IA générative pour cette démonstration.
+The screenshots and GIF show Marelle 1.0.1 running on an Android emulator. The cover and comic page were created with generative AI for this demo.
 
-## Fonctionnalités
+## Features
 
-- **Lecture** · Sens BD ou manga par album, doubles pages, zoom libre et reprise à la dernière page lue.
-- **Bibliothèque** · Import multiple, recherche, collections et suivi de lecture. Un appui long ouvre le menu d’un album.
-- **Interface** · Français, anglais et allemand. Thème clair, sombre ou automatique.
-- **Confidentialité** · Pas de compte, de publicité ni de télémétrie. Le manifeste Android ne demande aucune permission, y compris Internet. Le bouton de soutien facultatif se trouve dans les réglages et ouvre Ko-fi dans le navigateur externe. Aucun rappel automatique ne s’affiche.
+- **Reading** · Choose left-to-right or right-to-left reading for each comic, view double-page spreads, zoom freely and pick up where you left off.
+- **Library** · Import multiple files at once, search your library, organize comics into collections and track your progress. Press and hold a comic to open its menu.
+- **Interface** · English, French and German. Choose a light or dark theme, or follow your system settings.
+- **Privacy** · No account, ads or telemetry. The Android manifest requests no permissions, including Internet access. The optional support button in Settings opens Ko-fi in your browser. There are no automatic reminders.
 
-## Essayer sur ordinateur
+## Try it on your computer
 
-Depuis la racine du projet, avec Python 3.9 ou plus récent, lancer le serveur local.
+With Python 3.9 or later installed, start the local server from the project root.
 
 ```sh
 python3 serve.py
 ```
 
-Ouvrir [localhost:5173](http://localhost:5173) dans un navigateur Chromium récent et choisir **Essayer avec une BD de démo** sur l’étagère vide. Le serveur ne donne accès qu’au dossier `www/`. Pour le lancer sans ouverture automatique du navigateur, utiliser `MARELLE_NO_BROWSER=1 python3 serve.py`.
+Open [localhost:5173](http://localhost:5173) in a recent Chromium-based browser and select **Try a demo comic** on the empty bookshelf. The server only serves files from `www/`. To start it without opening a browser automatically, run `MARELLE_NO_BROWSER=1 python3 serve.py`.
 
 <details>
-<summary>Voir la démo intégrée à la version web</summary>
+<summary>Preview the built-in web demo</summary>
 
 <p align="center">
-  <img src="docs/bibliotheque.png" width="30%" alt="Étagère et reprise de lecture de l’album de démonstration">
-  <img src="docs/page.png" width="30%" alt="Planche entière de la démo, composée de sept cases">
-  <img src="docs/case.png" width="30%" alt="Cadrage sur la première case de la même planche">
+  <img src="docs/bibliotheque.png" width="30%" alt="Bookshelf with the option to resume reading the demo comic">
+  <img src="docs/page.png" width="30%" alt="Full page of the demo comic with all seven panels visible">
+  <img src="docs/case.png" width="30%" alt="The reader zoomed in on the first of the seven panels">
 </p>
 
 </details>
 
-| Action | Tactile ou souris | Clavier |
+| Action | Touch or mouse | Keyboard |
 | --- | --- | --- |
-| Avancer ou reculer | Appui sur un côté ou balayage horizontal | Flèches ou espace |
-| Afficher les commandes | Appui au centre | U |
-| Passer de la page aux cases | Cases / Page | M |
-| Inverser le sens | BD / Manga | D |
-| Zoom libre | Pincement ou double appui au centre | Ctrl + molette |
-| Fermer le lecteur | Flèche de retour | Échap |
+| Move forward or back | Tap either side or swipe horizontally | Arrow keys or Space |
+| Show or hide controls | Tap the center | U |
+| Switch between panels and full pages | Panels / Page | M |
+| Reverse reading direction | Comic / Manga | D |
+| Zoom freely | Pinch or double-tap the center | Ctrl + mouse wheel |
+| Close the reader | Back arrow | Esc |
 
-Le sens manga inverse les côtés. Les imports restent dans le stockage local du navigateur ou de l’application Android. Marelle conserve une copie des albums. Garder les originaux, car supprimer les données de l’application efface aussi la bibliothèque et la progression.
+Manga mode swaps the left and right tap zones. Marelle stores a local copy of each imported comic in your browser or the Android app. Keep your original files. Clearing the app’s data also erases your library and reading progress.
 
-## Construire pour Android
+## Build for Android
 
-Android 8.0 minimum (API 26), cible API 36. Les bibliothèques natives couvrent ARM64 et ARMv7. Utiliser une WebView à jour.
+Marelle requires Android 8.0 (API 26) or later and targets API 36. The native libraries support ARM64 and ARMv7. Use an up-to-date Android WebView.
 
-| Outil | Configuration testée |
+| Tool | Tested configuration |
 | --- | --- |
-| Environnement | macOS, Bash, Python 3, `zip` et `unzip` |
-| Java | JDK 25 avec `javac`, `keytool` et `jarsigner` dans le PATH |
-| SDK Android | `platforms;android-36` et `build-tools;36.0.0` |
-| [bundletool 1.18.3](https://github.com/google/bundletool/releases/tag/1.18.3) | Fichier `bundletool-all-1.18.3.jar` |
+| Environment | macOS, Bash, Python 3, `zip` and `unzip` |
+| Java | JDK 25 with `javac`, `keytool` and `jarsigner` on your PATH |
+| Android SDK | `platforms;android-36` and `build-tools;36.0.0` |
+| [bundletool 1.18.3](https://github.com/google/bundletool/releases/tag/1.18.3) | `bundletool-all-1.18.3.jar` |
 
-Le script cherche le SDK dans `$ANDROID_HOME`, puis `$ANDROID_SDK_ROOT`, puis `~/Library/Android/sdk`. Le chemin par défaut de bundletool est `~/Library/Android/bundletool-all-1.18.3.jar`. Définir `BUNDLETOOL` avec un chemin absolu pour le changer.
+The build script looks for the SDK in `$ANDROID_HOME`, then `$ANDROID_SDK_ROOT`, then `~/Library/Android/sdk`. The default bundletool path is `~/Library/Android/bundletool-all-1.18.3.jar`. To override it, set `BUNDLETOOL` to an absolute path.
 
 ```sh
 bash android/build.sh
 ```
 
-Les dépendances de l’application sont incluses. La compilation ne télécharge rien et ne nécessite pas Gradle. Elle recrée `android/build/` et y produit `marelle-universal.apk` pour les essais et `marelle.aab` pour la distribution.
+All app dependencies are bundled. The build runs offline without Gradle. It recreates `android/build/` and produces `marelle-universal.apk` for testing and `marelle.aab` for distribution.
 
-**Signature.** La première compilation génère une clé de développement locale dans `android/.local-signing/`. Les compilations suivantes la réutilisent. Deux APK de même identifiant signés avec des clés différentes ne se mettent pas à jour l’un sur l’autre. Utiliser un appareil d’essai ou un émulateur ARM pour éviter de perdre une bibliothèque existante.
+**Signing.** The first build generates a local development key in `android/.local-signing/`. Subsequent builds reuse it. Android cannot install one APK over another with the same package name if their signing keys differ. Use a test device or an ARM emulator to avoid losing an existing library.
 
-Pour les diagnostics, lancer `MARELLE_DEBUG=1 MARELLE_DEVTOOLS=1 bash android/build.sh`. Le premier réglage autorise l’inspection de la WebView. Le second active l’inspecteur de cases, également disponible avec **I** dans le navigateur. Les deux options sont désactivées par défaut.
+For diagnostics, run `MARELLE_DEBUG=1 MARELLE_DEVTOOLS=1 bash android/build.sh`. The first flag enables WebView inspection. The second enables the panel inspector, which you can also open in the browser by pressing **I**. Both flags are off by default.
 
-Consulter le [guide de contribution et de signature](CONTRIBUTING.md) pour les tests, les dépendances et la création d’une version de distribution.
+See the [contribution and signing guide (in French)](CONTRIBUTING.md) for testing, dependencies and release builds.
 
-## Comment fonctionne la détection
+## How panel detection works
 
-Le modèle [Manga Panel Detector de forkger](https://huggingface.co/forkger/manga-panel-rfdetr) est une adaptation de RF-DETR Medium de Roboflow, entraînée sur **[Manga109-s](https://huggingface.co/datasets/hal-utokyo/Manga109-s)**. Marelle utilise une conversion du modèle Core ML vers ONNX. L’inférence passe par ONNX Runtime natif sur Android et WebAssembly sur ordinateur.
+The [Manga Panel Detector by forkger](https://huggingface.co/forkger/manga-panel-rfdetr) is a version of Roboflow’s RF-DETR Medium fine-tuned on **[Manga109-s](https://huggingface.co/datasets/hal-utokyo/Manga109-s)**. Marelle uses a conversion of the Core ML model to ONNX. Inference runs locally using native ONNX Runtime on Android and WebAssembly on desktop.
 
-Le moteur calcule ensuite l’ordre de lecture et recherche les parties de la planche qui risquent d’être sautées. Si le modèle est indisponible, un détecteur classique prend le relais. Les mises en page atypiques peuvent entraîner des erreurs de cadrage. Le mode **Page** évite l’analyse par le modèle.
+Marelle then determines the reading order and checks for areas of the page that might otherwise be skipped. If the model is unavailable, a traditional image-processing algorithm takes over. Unusual layouts can lead to framing errors. **Page** mode skips model inference.
 
-Les CBR sont chargés en mémoire. Les archives RAR multi-volumes et les documents protégés par mot de passe ne sont pas pris en charge.
+Marelle loads CBR files into memory. Multi-volume RAR archives and password-protected documents are unsupported.
 
-## Contributeurs
+## Contributors
 
-[**druidikstorm**](https://github.com/druidikstorm) a créé Marelle et assure la maintenance du projet avec l’aide de deux assistants IA.
+[**druidikstorm**](https://github.com/druidikstorm) created and maintains Marelle with help from two AI assistants.
 
-- **Claude (Anthropic)** a participé au développement de la première version de l’application.
-- **Codex (OpenAI)** a corrigé le bug de fermeture pendant le chargement d’une BD, ajouté les tests de régression et préparé la publication du code et de l’APK sur GitHub.
+- **Claude (Anthropic)** helped develop the first version of the app.
+- **Codex (OpenAI)** fixed a bug that occurred when closing a comic while it was loading, added regression tests and prepared the source code and APK for publication on GitHub.
 
-## Licence
+## License
 
-Le code original de Marelle est distribué sous [Apache License 2.0](LICENSE). Voir [NOTICE](NOTICE) et les [crédits des composants tiers](www/THIRD-PARTY.txt). Les dépendances, le modèle et les polices conservent leurs licences respectives. Le moteur [unRAR](www/vendor/unrar/UNRAR-LICENSE.txt) autorise l’extraction et la redistribution sous ses propres conditions, qui restreignent notamment la création d’un compresseur compatible RAR.
+Marelle’s original code is distributed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and the [third-party credits](www/THIRD-PARTY.txt). Dependencies, the model and fonts retain their respective licenses. The [unRAR engine](www/vendor/unrar/UNRAR-LICENSE.txt) allows extraction and redistribution under its own terms, which restrict the development of a RAR-compatible compressor.
 
-Les notices sont aussi accessibles dans les réglages de Marelle. Aucun album commercial n’est inclus.
+You can also read the license notices in Marelle’s settings. No commercial comics are included.
